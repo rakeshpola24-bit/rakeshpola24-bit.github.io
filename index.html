@@ -69,8 +69,15 @@ const tools=[
  text:"A simple page that tracks money owed, person by person, with a running total.",
  points:["One row per person with a Mark paid button","Tap a name for the detailed calculation"],
  url:"https://rakeshpola24-bit.github.io/incomings-tracker/"
+},
+{
+ name:"My to-do list",
+ tag:"",
+ text:"",
+ points:[],
+ url:"https://rakeshpola24-bit.github.io/todo.html"
 }
 ];
 const g=document.getElementById("grid");
-g.innerHTML=tools.map(t=>`<article class="card"><h3>${t.name}</h3><div class="tag">${t.tag}</div><p>${t.text}</p><ul>${t.points.map(p=>`<li>${p}</li>`).join("")}</ul><a class="btn" href="${t.url}">Open ${t.name}</a></article>`).join("");
+g.innerHTML=tools.map(t=>`<article class="card"><h3>${t.name}</h3>${t.tag?`<div class="tag">${t.tag}</div>`:""}${t.text?`<p>${t.text}</p>`:""}${t.points.length?`<ul>${t.points.map(p=>`<li>${p}</li>`).join("")}</ul>`:""}<a class="btn" href="${t.url}" style="margin-top:${t.points.length?"auto":"12px"}">Open ${t.name}</a></article>`).join("");
 </script></body></html>
