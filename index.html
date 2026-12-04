@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rakesh Pola | Tools I built</title>
+<meta name="description" content="Free web tools built by Rakesh Pola.">
+<style>
+:root{--bg:#f7f6f2;--ink:#1c1b19;--mute:#6b6a65;--card:#fff;--line:#e4e2da;--accent:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header{padding:64px 0 32px}
+h1{font-size:clamp(2rem,6vw,3rem);margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--mute);font-size:1.1rem;max-width:560px;margin:0}
+h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin:24px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.card h3{margin:0 0 4px;font-size:1.3rem}
+.tag{font-size:.8rem;color:var(--mute);margin-bottom:12px}
+.card p{margin:0 0 12px}
+.card ul{margin:0 0 20px;padding-left:18px;color:#3a3935}
+.card li{margin-bottom:4px}
+.btn{margin-top:auto;display:inline-block;align-self:flex-start;background:var(--ink);color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600}
+.btn:hover{background:var(--accent)}
+footer{padding:48px 0;color:var(--mute);font-size:.9rem}
+footer a{color:inherit}
+</style></head><body>
+<div class="wrap">
+<header>
+<h1>Tools I built</h1>
+<p class="sub">Free, simple web tools made by Rakesh Pola. Built with Instinct, hosted on GitHub Pages.</p>
+</header>
+<main><h2>Projects</h2><div class="grid" id="grid"></div></main>
+<footer>More tools will be added here as they are built. &middot; <a href="https://github.com/rakeshpola24-bit">GitHub: rakeshpola24-bit</a></footer>
+</div>
+<script>
+/* To add a tool, copy one block below and edit it. */
+const tools=[
+{
+ name:"Digi Blood",
+ tag:"Blood help for Vizag Volunteers",
+ text:"A mobile-first site that helps people find blood in an emergency, built for Vizag Volunteers.",
+ points:["Live stock from Vizag blood banks, refreshed hourly","Request blood from a bank or ask for a live donor","Ready-to-share WhatsApp message and emergency poster","Ask AI chatbot that answers from live data"],
+ url:"https://rakeshpola24-bit.github.io/digi-blood/"
+},
+{
+ name:"Apartment Accounts",
+ tag:"Maintenance accounts for apartments",
+ text:"A web app that replaces paper bookkeeping for apartment maintenance collection.",
+ points:["See who owes and who has paid, flat by flat","Cash and bank statements by month","Numbered receipts you can send on WhatsApp","Reports ready to print as PDF"],
+ url:"https://rakeshpola24-bit.github.io/apartment-accounts/"
+},
+{
+ name:"Invoice Generator",
+ tag:"Monthly guard invoice for Srinivas Services",
+ text:"A small tool that makes the monthly guard invoice and attendance sheet as one PDF.",
+ points:["Page 1 is the invoice, page 2 is the attendance sheet","Fill the month and download the PDF","Runs in the browser, nothing to install"],
+ url:"https://rakeshpola24-bit.github.io/srinivas-services-invoice-generator/"
+},
+{
+ name:"Seoul Trip Checklist",
+ tag:"Travel checklist for a trip to Korea",
+ text:"A simple day-wise checklist for a trip to Seoul: before, in Korea and after.",
+ points:["Packing list with a weight bar","Arrival steps, transport card and tax refund steps","Sightseeing, food and useful Korean phrases"],
+ url:"https://rakeshpola24-bit.github.io/seoul-trip-checklist/"
+},
+{
+ name:"Incomings Tracker",
+ tag:"Track money to collect",
+ text:"A simple page that tracks money owed, person by person, with a running total.",
+ points:["One row per person with a Mark paid button","Tap a name for the detailed calculation"],
+ url:"https://rakeshpola24-bit.github.io/incomings-tracker/"
+}
+];
+const g=document.getElementById("grid");
+g.innerHTML=tools.map(t=>`<article class="card"><h3>${t.name}</h3><div class="tag">${t.tag}</div><p>${t.text}</p><ul>${t.points.map(p=>`<li>${p}</li>`).join("")}</ul><a class="btn" href="${t.url}">Open ${t.name}</a></article>`).join("");
+</script></body></html>
