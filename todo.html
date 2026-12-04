@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><!--PASSCODE-GATE-START-->
+<style id="pcstyle">html.pclock body{visibility:hidden!important}#pcbox{position:fixed;inset:0;z-index:2147483647;background:#f4f1fb;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;visibility:visible!important}#pcbox>div{background:#fff;padding:28px;border-radius:14px;box-shadow:0 4px 20px #0002;text-align:center;max-width:300px}#pcbox input{font-size:24px;letter-spacing:6px;text-align:center;width:150px;padding:8px;margin:12px 0;border:1px solid #bbb;border-radius:8px}#pcbox button{font-size:16px;padding:8px 22px;border:0;border-radius:8px;background:#5b3fd0;color:#fff}#pcerr{color:#c00;min-height:20px;font-size:14px}</style>
+<script>(function(){var S="8571e599fcd46d14",H="fc31b697dbf0b10b953167872799e95a0264d4d9f51ebe05be2534382f8eb1ae",K="pc_ok_"+H.slice(0,8);
+function hx(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+function dig(c){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(S+c)).then(hx)}
+try{if(localStorage.getItem(K)===H)return}catch(e){}
+document.documentElement.classList.add("pclock");
+document.addEventListener("DOMContentLoaded",function(){var b=document.createElement("div");b.id="pcbox";b.innerHTML='<div><h3>Enter passcode</h3><input id="pcin" type="password" inputmode="numeric" autocomplete="off" maxlength="12"><br><button id="pcgo">Unlock</button><div id="pcerr"></div></div>';document.body.appendChild(b);
+function go(){dig(document.getElementById("pcin").value.trim()).then(function(d){if(d===H){try{localStorage.setItem(K,H)}catch(e){}document.documentElement.classList.remove("pclock");b.remove()}else{document.getElementById("pcerr").textContent="Wrong passcode"}})}
+document.getElementById("pcgo").onclick=go;document.getElementById("pcin").addEventListener("keydown",function(e){if(e.key==="Enter")go()})});
+})();</script>
+<!--PASSCODE-GATE-END--><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My to-do list</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f7f6f2;color:#1c1b19;line-height:1.45}
+main{max-width:560px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:1.8rem;margin:8px 0 2px}
+.sub{color:#6b6a65;margin:0 0 18px;font-size:.95rem}
+form{display:flex;gap:8px;margin-bottom:16px}
+input[type=text]{flex:1;padding:12px 14px;font-size:16px;border:1px solid #d9d6cc;border-radius:10px;background:#fff}
+button{font:inherit;cursor:pointer}
+.add{background:#1c1b19;color:#fff;border:0;border-radius:10px;padding:0 18px;font-weight:600}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e4e2da;border-radius:12px;padding:12px 14px;margin-bottom:8px}
+li input{width:22px;height:22px;flex:none}
+li span{flex:1;word-break:break-word}
+li.done span{text-decoration:line-through;color:#9a988f}
+.del{background:none;border:0;color:#b0ada3;font-size:20px;padding:2px 6px}
+h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:#6b6a65;margin:22px 0 10px}
+.note{color:#8a887f;font-size:.8rem;margin-top:24px;text-align:center}
+.back{font-size:.9rem;color:#6b6a65}
+</style></head><body><main>
+<a class="back" href="./">&larr; Home</a>
+<h1>My to-do list</h1>
+<p class="sub" id="count"></p>
+<form id="f"><input type="text" id="t" placeholder="Add a to-do" autocomplete="off" required><button class="add">Add</button></form>
+<ul id="open"></ul>
+<h2 id="dh" hidden>Done</h2>
+<ul id="done"></ul>
+<p class="note">Saved in this browser only.</p>
+</main>
+<script>
+var K="todo-v1",S;
+var SEED=["Land a good remote job within 6 months","Marriage registration in Vizag","Airtel wifi repair: escalate if the complaint stalls","Match Korea trip expenses to card bills and the reimbursement claim","Check the Korea travel receipts and related fees","Add entertainment activities to the Korea trip tracker","KATHA Twenty26 announcement post","Follow up on the Trip.com refund","Pick a side-income idea to try","Vizag Volunteers T-shirt design"];
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!Array.isArray(S)){S=SEED.map(function(t,i){return{id:"s"+i,t:t,d:0}});save()}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function draw(){
+var o=document.getElementById("open"),d=document.getElementById("done");o.innerHTML="";d.innerHTML="";var n=0,m=0;
+S.forEach(function(x){
+var li=document.createElement("li");li.className=x.d?"done":"";
+li.innerHTML='<input type="checkbox"'+(x.d?' checked':'')+'><span>'+esc(x.t)+'</span><button class="del" aria-label="Delete">&times;</button>';
+li.querySelector("input").onchange=function(){x.d=x.d?0:1;save();draw()};
+li.querySelector(".del").onclick=function(){if(confirm("Delete this to-do?")){S=S.filter(function(y){return y!==x});save();draw()}};
+if(x.d){m++;d.appendChild(li)}else{n++;o.appendChild(li)}});
+document.getElementById("dh").hidden=!m;
+document.getElementById("count").textContent=n+(n==1?" thing":" things")+" to do";
+}
+document.getElementById("f").onsubmit=function(e){e.preventDefault();var v=document.getElementById("t").value.trim();if(!v)return;S.unshift({id:"n"+Date.now(),t:v,d:0});save();draw();this.reset()};
+draw();
+</script></body></html>
